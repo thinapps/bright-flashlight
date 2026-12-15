@@ -31,6 +31,8 @@ If Camera permission is missing or denied:
 
 Camera permission and flash availability are separate states.
 
+The manifest explicitly marks camera, autofocus, and flash hardware as optional. This prevents the Camera permission's implied camera and autofocus requirements from unnecessarily restricting Google Play distribution to devices that can still use Screen Light. Verify actual device availability in the Play Console device catalog.
+
 If permission is granted but the device does not expose a usable camera flash:
 
 - flashlight controls stay hidden
@@ -88,6 +90,7 @@ Before shipping permission changes, test:
 - confirm Torch/Strobe/SOS controls stay unavailable without permission
 - confirm Screen Light opens without permission
 - confirm no-flash devices show the no-flash message only after permission is granted
+- confirm Screen Light remains usable on devices without camera hardware and verify their eligibility in the Play Console device catalog
 - confirm the footer Privacy Policy link has a full `48dp` touch height
 - tap the Privacy Policy link and confirm haptic feedback, policy text, scrolling, and the `Close` button work
 - confirm the policy accurately matches the manifest, DataStore preferences, foreground service, backup setting, and network behavior
