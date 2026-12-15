@@ -45,6 +45,7 @@ Preserve Bright Flashlight as a focused flashlight utility.
 - Before every commit, inspect active workflow triggers and determine whether the commit would start GitHub Actions directly or indirectly.
 - Do not create a commit that would trigger an Actions run unless the user explicitly approves the expected run.
 - Routine source, documentation, changelog, versioning, and maintenance edits must not automatically consume Actions minutes.
+- Write self-contained commit messages describing the actual changes within this repository. Never reference other repositories or projects merely because they inspired or guided the changes.
 - After each repository change, report the commit SHA, commit message, and exact file changed.
 
 ## GitHub Actions
