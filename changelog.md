@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.6
+- improved device compatibility by explicitly marking camera and autofocus hardware as optional, preserving Screen Light functionality on devices without a usable camera flash
+
 ## 1.1.5
 - added an accessible main-screen Privacy Policy link with an in-app Material dialog, tap haptic, and Close action
 
