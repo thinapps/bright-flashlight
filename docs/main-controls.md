@@ -194,6 +194,12 @@ Android can turn off or temporarily reserve the flash when another app opens the
 
 Normal Strobe and SOS off-pulses are intentional and must not be mistaken for an external interruption. When the user returns to the app after an interruption, the activity should restore the cleared service state and show the power control as off.
 
+## Service update commands
+
+Brightness updates apply only while steady Torch is active, and Strobe Speed updates apply only while Strobe is active. The service validates its active mode before applying update parameters. Updates for another active mode are ignored without interrupting that mode or changing its Auto-off deadline.
+
+A delayed update must not start a light mode or leave an idle foreground service running. If an update reaches a service with no active mode, the service removes its notification and shuts down. Cleanup must not switch off flash hardware if that service instance has never handled a light-mode start action. Normal cleanup after a start action, including a failed start, remains unchanged.
+
 ## Testing checklist
 
 Before shipping main-control changes, test:
@@ -238,5 +244,8 @@ Before shipping main-control changes, test:
 - opening another camera app while Torch is active stops the service and restores the power control to off when returning
 - opening another camera app while Strobe or SOS is active stops the pattern instead of leaving stale active state
 - normal Strobe and SOS off-pulses continue without being treated as external interruption
+- delayed Brightness or Strobe Speed updates after shutoff do not restart a light mode or leave an idle foreground service running
+- updates for a different active mode do not alter or stop that mode
+- normal Brightness and Strobe Speed updates preserve the selected Auto-off deadline
 - Auto-off remains a single normal section, not a duplicate placeholder section
 - Auto-off options show `Off`, `5m`, `15m`, `30m`, and `1h`
