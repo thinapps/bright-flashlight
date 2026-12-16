@@ -8,6 +8,7 @@
   android:layout_height="match_parent">
 
   <ScrollView
+    android:id="@+id/scrollMainContent"
     android:background="@color/md_bg"
     android:clipChildren="false"
     android:clipToPadding="false"
