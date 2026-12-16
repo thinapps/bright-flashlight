@@ -75,6 +75,8 @@ Bright Flashlight should feel like a simple hardware tool: dark, stable, readabl
 - Use compact square-corner swatch tiles so the color choices stay visual instead of reading like navigation buttons.
 - Do not use rounded corners on Screen Light color swatches.
 - Do not show inactive or selected borders around Screen Light color swatches.
+- Keep the color row and preset grid in a bottom-aligned `ScrollView` that wraps its content on ordinary portrait screens and scrolls as needed in short windows.
+- Reserve space above the scrollable tray through the bottom of the floating back button, including the top system-bar or display-cutout inset. Keep the bottom inset on the scroll viewport so controls do not scroll behind the navigation bar.
 - Use a floating top-left back button for Screen Light instead of adding a header or toolbar.
 - Keep the Screen Light back button as a `48dp` tap target with a `24dp` icon.
 - Keep the visible Screen Light back button oval and ripple inset to about `40dp` so the control is easy to tap without feeling oversized.
@@ -83,6 +85,13 @@ Bright Flashlight should feel like a simple hardware tool: dark, stable, readabl
 - Give the Screen Light back button the same tap haptic style as the main app controls.
 - Do not show an extra `Presets` label above the swatches.
 - Do not add custom color input, color wheels, or advanced controls unless there is a clear user need.
+
+### Adaptive layout testing
+
+- Verify that normal portrait Screen Light retains its existing bottom-aligned tray, all 20 swatches, and the floating back button.
+- In landscape, short split-screen windows, and larger display or font settings, confirm that scrolling reaches every swatch and the color tray toggle without covering the back button or scrolling controls behind system bars.
+- Fold and unfold or resize the window with the tray expanded and collapsed; check that the selected color and tray state remain intact, the back button is accessible, and insets are reapplied without accumulating padding or margins.
+- Confirm that returning from Screen Light preserves the main screen's normal lighting behavior. Source review is not a substitute for these device checks.
 
 ## Safety and clarity
 
