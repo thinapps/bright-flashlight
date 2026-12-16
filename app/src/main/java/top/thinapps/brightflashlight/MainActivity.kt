@@ -64,6 +64,9 @@ class MainActivity : ComponentActivity() {
   private var sosRunning = false
   private var restoringPreferences = false
   private var preferencesRestored = false
+  private val hasFlashHardware by lazy {
+    packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
+  }
   private var torch: TorchController? = null
   private var torchAvailable = false
   private var strengthSupported = false
@@ -96,8 +99,8 @@ class MainActivity : ComponentActivity() {
     }
   }
 
-  private val permLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-    handleCameraPermissionResult(granted)
+  private val permLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+    syncTorchAccessState()
   }
 
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -120,24 +123,14 @@ class MainActivity : ComponentActivity() {
     updateStrobeSpeedLabel()
     restorePreferences()
 
-    val hasCamera = hasCameraPermission()
-    if (hasCamera) {
-      showAccessNotice(false)
-      ensureTorch()
-      refreshTorchUi()
-    } else {
-      showAccessNotice(true)
-      requestCameraPermission()
-    }
-    syncUiEnabledState(hasCamera)
+    syncTorchAccessState()
+    requestCameraPermission()
   }
 
   override fun onResume() {
     super.onResume()
     if (::binding.isInitialized && preferencesRestored) {
-      restoreRunningStateFromService()
-      refreshTorchUi()
-      syncUiEnabledState(hasCameraPermission())
+      syncTorchAccessState()
     }
   }
 
@@ -276,19 +269,6 @@ class MainActivity : ComponentActivity() {
     }
   }
 
-  private fun handleCameraPermissionResult(granted: Boolean) {
-    if (granted) {
-      showAccessNotice(false)
-      ensureTorch()
-      if (preferencesRestored) restoreRunningStateFromService()
-      refreshTorchUi()
-      syncUiEnabledState(true)
-    } else {
-      showAccessNotice(true)
-      syncUiEnabledState(false)
-    }
-  }
-
   private fun handleModeSelection(checkedId: Int) {
     if (!restoringPreferences) performTapHapticForId(checkedId)
     selectedMode = when (checkedId) {
@@ -393,21 +373,18 @@ class MainActivity : ComponentActivity() {
       applySavedPreferences(saved)
       restoringPreferences = false
       preferencesRestored = true
-      syncAfterPreferenceRestore()
+      syncTorchAccessState()
     }
   }
 
-  private fun syncAfterPreferenceRestore() {
-    if (hasCameraPermission()) {
-      showAccessNotice(false)
+  private fun syncTorchAccessState() {
+    val hasCamera = hasCameraPermission()
+    if (hasFlashHardware && hasCamera) {
       ensureTorch()
-      restoreRunningStateFromService()
-      refreshTorchUi()
-      syncUiEnabledState(true)
-    } else {
-      showAccessNotice(true)
-      syncUiEnabledState(false)
+      if (preferencesRestored) restoreRunningStateFromService()
     }
+    refreshTorchUi()
+    syncUiEnabledState(hasCamera)
   }
 
   private fun applySavedPreferences(saved: SavedPreferences) {
@@ -444,25 +421,18 @@ class MainActivity : ComponentActivity() {
   }
 
   private fun refreshTorchUi() {
-    if (!hasCameraPermission()) {
-      showAccessNotice(true)
-      binding.txtNoFlash.visibility = View.GONE
+    val hasCamera = hasCameraPermission()
+    showAccessNotice(hasFlashHardware && !hasCamera)
+    val showNoFlash = !hasFlashHardware || (hasCamera && !torchAvailable)
+    binding.txtNoFlash.visibility = if (showNoFlash) View.VISIBLE else View.GONE
+
+    if (!hasFlashHardware || !hasCamera || !torchAvailable) {
       binding.cardBrightness.visibility = View.GONE
       binding.cardStrobe.visibility = View.GONE
       binding.cardAutoOff.visibility = View.GONE
       return
     }
 
-    showAccessNotice(false)
-    if (!torchAvailable) {
-      binding.txtNoFlash.visibility = View.VISIBLE
-      binding.cardBrightness.visibility = View.GONE
-      binding.cardStrobe.visibility = View.GONE
-      binding.cardAutoOff.visibility = View.GONE
-      return
-    }
-
-    binding.txtNoFlash.visibility = View.GONE
     binding.cardAutoOff.visibility = View.VISIBLE
     binding.cardStrobe.visibility = View.VISIBLE
     setupBrightnessUi()
@@ -494,7 +464,9 @@ class MainActivity : ComponentActivity() {
   }
 
   private fun requestCameraPermission() {
-    permLauncher.launch(Manifest.permission.CAMERA)
+    if (hasFlashHardware && !hasCameraPermission()) {
+      permLauncher.launch(Manifest.permission.CAMERA)
+    }
   }
 
   private fun showAccessNotice(show: Boolean) {
@@ -747,7 +719,7 @@ class MainActivity : ComponentActivity() {
   }
 
   private fun syncUiEnabledState(enabled: Boolean) {
-    val torchControlsEnabled = enabled && torchAvailable
+    val torchControlsEnabled = hasFlashHardware && enabled && torchAvailable
     val lightActive = isAnyLightActive()
     val autoOffLocked = torchControlsEnabled && lightActive
     val showActiveStrobe = torchControlsEnabled && selectedMode == Mode.STROBE
