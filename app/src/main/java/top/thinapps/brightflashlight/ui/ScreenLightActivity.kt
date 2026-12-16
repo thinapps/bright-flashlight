@@ -95,10 +95,11 @@ class ScreenLightActivity : ComponentActivity() {
     private fun applyWindowInsets(backButton: View) {
         val baseTrayLeft = binding.layoutScreenControls.paddingLeft
         val baseTrayRight = binding.layoutScreenControls.paddingRight
-        val baseTrayBottom = binding.layoutScreenControls.paddingBottom
+        val baseScrollBottom = binding.scrollScreenControls.paddingBottom
         val backButtonLayoutParams = backButton.layoutParams as ViewGroup.MarginLayoutParams
         val baseBackStart = backButtonLayoutParams.marginStart
         val baseBackTop = backButtonLayoutParams.topMargin
+        val backButtonClearance = baseBackTop + backButtonLayoutParams.height
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val bars = insets.getInsets(
@@ -112,9 +113,12 @@ class ScreenLightActivity : ComponentActivity() {
 
             binding.layoutScreenControls.updatePadding(
                 left = baseTrayLeft + bars.left,
-                right = baseTrayRight + bars.right,
-                bottom = baseTrayBottom + bars.bottom
+                right = baseTrayRight + bars.right
             )
+            binding.scrollScreenControls.updatePadding(bottom = baseScrollBottom + bars.bottom)
+            binding.scrollScreenControls.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                topMargin = backButtonClearance + bars.top
+            }
             backButton.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 marginStart = baseBackStart + startInset
                 topMargin = baseBackTop + bars.top
