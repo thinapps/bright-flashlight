@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.9
+- prevents outdated brightness and strobe speed updates from reactivating the flashlight or leaving an idle foreground service running
+
 ## 1.1.8
 - adds a direct Android Settings recovery option when Camera permission can no longer be requested normally
 
