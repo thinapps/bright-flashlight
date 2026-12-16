@@ -73,8 +73,8 @@ Consider R8 only if the applicable threshold or a demonstrated benefit warrants 
 
 ## Deferred optimizations
 
-- MainActivity removes its countdown Runnable when destroyed or when its countdown stops, but has no dedicated `onStop` cancellation. Review whether hidden activity ticks can be suspended and restored from the service deadline on return without changing Auto-off behavior; first verify the actual lifecycle and timing behavior.
-- Review wall-clock versus monotonic Auto-off timing only if testing identifies a meaningful correctness issue. Do not change the timer architecture, strobe scheduling, or power-management strategy without verifying compatibility and the existing service stop behavior.
-- Do not add Baseline Profiles, general caching layers, extra performance libraries, or memory-trimming logic without a concrete measurement or clear maintenance need. The current app has no custom large bitmap cache requiring a media-specific eviction strategy.
+- **Countdown lifecycle:** The activity maintains a lightweight countdown display while the foreground service independently manages Auto-off. If profiling identifies unnecessary UI work during background transitions, evaluate lifecycle-aware countdown scheduling while preserving accurate restoration and service-controlled shutdown.
+- **Timer behavior:** Evaluate clock-change and device-sleep scenarios during future timing reviews. Consider alternative time sources only when testing demonstrates a correctness benefit, while preserving existing service and shutdown behavior.
+- **Optimization scope:** Prefer targeted improvements supported by profiling or reproducible behavior. Avoid introducing additional performance libraries, caching layers, or memory-management mechanisms without a demonstrated need.
 
-This document records a source review and a verification strategy for the 1.1.9 implementation. Actual device memory, DEX size, startup, battery, and production performance measurements have not been verified. Keep the requirements and outstanding checks aligned with [Google Play](google-play.md) as new evidence becomes available.
+This document describes the application's performance design, maintenance considerations, and verification approach. Use representative device testing and available Google Play performance metrics to guide future changes. Distinguish source-level review from measured runtime behavior when evaluating optimizations.
