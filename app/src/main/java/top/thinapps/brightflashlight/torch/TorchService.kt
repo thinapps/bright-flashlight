@@ -71,6 +71,7 @@ class TorchService : Service() {
     private val torchCallbackHandler = Handler(Looper.getMainLooper())
     private val notificationManager by lazy { getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager }
 
+    private var hasHandledStartAction = false
     private var strobeRunning = false
     private var sosRunning = false
     private var strobeSpeed = StrobeSpeedPreset.DEFAULT_HZ
@@ -122,6 +123,19 @@ class TorchService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val action = intent?.action
+        val requiredMode = when (action) {
+            ACTION_TORCH_UPDATE_INTENSITY -> ActiveMode.TORCH
+            ACTION_STROBE_UPDATE -> ActiveMode.STROBE
+            else -> null
+        }
+        // Updates may arrive after a mode has stopped or changed.
+        if (requiredMode != null && currentActiveMode != requiredMode) {
+            if (currentActiveMode == ActiveMode.NONE) stopAndExit()
+            return START_NOT_STICKY
+        }
+
+        val startsMode = isStartAction(action)
+        if (startsMode) hasHandledStartAction = true
 
         intent?.getIntExtra(EXTRA_STROBE_SPEED, -1)?.let { speed ->
             if (speed >= 0) {
@@ -137,7 +151,7 @@ class TorchService : Service() {
         }
 
         intent?.getIntExtra(EXTRA_AUTO_OFF_MINUTES, -1)?.let { minutes ->
-            if (minutes >= 0 && isStartAction(action)) {
+            if (minutes >= 0 && startsMode) {
                 setAutoOffMinutes(minutes)
             }
         }
@@ -268,7 +282,10 @@ class TorchService : Service() {
 
     private fun stopAll() {
         stopPatterns()
-        controller.setTorch(false)
+        // A service created only for a stale update or stop has not started a light mode.
+        if (hasHandledStartAction) {
+            controller.setTorch(false)
+        }
     }
 
     private fun stopPatterns() {
