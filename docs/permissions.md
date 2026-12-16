@@ -14,18 +14,20 @@ The app does not take photos, record video, upload camera data, or use Camera pe
 
 ## First launch behavior
 
-The app requests Camera permission on launch because flashlight control is the main purpose of the app.
+On devices that report flash hardware, the app requests Camera permission on launch if it is not already granted. Flashlight control is the main purpose of the app, so waiting until the user taps Torch would make it feel broken or delayed for many users.
 
-This is intentional. Waiting until the user taps Torch would make the app feel broken or delayed for many users.
+The app checks `PackageManager.FEATURE_CAMERA_FLASH` before requesting Camera permission. Devices that report no flash hardware skip the permission prompt entirely.
 
 ## Permission missing behavior
 
-If Camera permission is missing or denied:
+If the device reports flash hardware but Camera permission is missing or denied:
 
 - Torch, Strobe, SOS, brightness, speed, and Auto-off controls stay disabled or hidden.
 - A short inline message explains that Camera permission is required for flashlight control.
 - An `Allow Camera Permission` button lets the user request permission again.
 - Screen Light remains available because it does not need Camera permission.
+
+When the activity resumes after Camera permission is granted through Android Settings, it checks permission and initializes or refreshes the existing torch controller before updating the controls.
 
 ## No-flash devices
 
@@ -33,11 +35,13 @@ Camera permission and flash availability are separate states.
 
 The manifest explicitly marks camera, autofocus, and flash hardware as optional. This prevents the Camera permission's implied camera and autofocus requirements from unnecessarily restricting Google Play distribution to devices that can still use Screen Light. Verify actual device availability in the Play Console device catalog.
 
-If permission is granted but the device does not expose a usable camera flash:
+If the device reports no flash hardware, or Camera permission is granted but the existing Camera2 probe finds no usable flash:
 
-- flashlight controls stay hidden
-- the no-flash message is shown
+- flashlight controls stay disabled or hidden
+- the no-flash message is shown instead of the Camera permission notice
 - Screen Light remains available
+
+The system feature check avoids unnecessary permission requests; the existing Camera2 probe still validates usable flash hardware and supported torch strength levels when permission is granted on a device that reports flash hardware.
 
 ## Foreground service notification
 
@@ -72,8 +76,8 @@ Do not add a long onboarding screen for Camera permission.
 
 Keep permission UX direct:
 
-- request on app launch
-- show a short recovery message if permission is missing
+- request on app launch only if the device reports flash hardware and permission is missing
+- show a short recovery message if permission is missing on a device that reports flash hardware
 - keep Screen Light available
 - avoid long privacy copy in the main UI
 
@@ -83,13 +87,15 @@ Do not request notification permission solely to make the required foreground-se
 
 Before shipping permission changes, test:
 
-- fresh install with no Camera permission yet
+- fresh install on a device with flash hardware and no Camera permission yet
 - grant permission from the launch prompt
 - deny permission from the launch prompt
 - tap `Allow Camera Permission` after denial
+- grant Camera permission through Android Settings after denial and verify that flashlight availability and controls refresh on return
 - confirm Torch/Strobe/SOS controls stay unavailable without permission
 - confirm Screen Light opens without permission
-- confirm no-flash devices show the no-flash message only after permission is granted
+- confirm devices reporting no flash hardware show the no-flash message without requesting Camera permission, including after preference restoration and activity resume
+- confirm devices reporting flash hardware but exposing no usable flash through Camera2 show the no-flash message after permission is granted
 - confirm Screen Light remains usable on devices without camera hardware and verify their eligibility in the Play Console device catalog
 - confirm the footer Privacy Policy link has a full `48dp` touch height
 - tap the Privacy Policy link and confirm haptic feedback, policy text, scrolling, and the `Close` button work
