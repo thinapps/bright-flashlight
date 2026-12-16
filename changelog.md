@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.10
+- prevents Screen Light controls from clipping in constrained display windows
+- enables main-screen scroll position restoration during activity recreation
+
 ## 1.1.9
 - prevents outdated brightness and strobe speed updates from reactivating the flashlight or leaving an idle foreground service running
 
