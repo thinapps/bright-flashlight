@@ -15,8 +15,8 @@ android {
         targetSdk 36
 
         // bump before each release
-        versionCode 71
-        versionName "1.1.8"
+        versionCode 72
+        versionName "1.1.9"
     }
 
     signingConfigs {
