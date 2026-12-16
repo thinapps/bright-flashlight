@@ -2,19 +2,23 @@ package top.thinapps.brightflashlight
 
 import android.Manifest
 import android.app.AlertDialog
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Rect
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.TouchDelegate
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
@@ -64,6 +68,7 @@ class MainActivity : ComponentActivity() {
   private var sosRunning = false
   private var restoringPreferences = false
   private var preferencesRestored = false
+  private var cameraPermissionRequestDenied = false
   private val hasFlashHardware by lazy {
     packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
   }
@@ -99,7 +104,8 @@ class MainActivity : ComponentActivity() {
     }
   }
 
-  private val permLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+  private val permLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    cameraPermissionRequestDenied = !granted
     syncTorchAccessState()
   }
 
@@ -207,7 +213,11 @@ class MainActivity : ComponentActivity() {
   private fun setupAccessNotice() {
     binding.btnAccessNotice.setOnClickListener { view ->
       performTapHaptic(view)
-      requestCameraPermission()
+      if (shouldOpenCameraPermissionSettings()) {
+        openCameraPermissionSettings()
+      } else {
+        requestCameraPermission()
+      }
     }
   }
 
@@ -379,6 +389,7 @@ class MainActivity : ComponentActivity() {
 
   private fun syncTorchAccessState() {
     val hasCamera = hasCameraPermission()
+    if (hasCamera) cameraPermissionRequestDenied = false
     if (hasFlashHardware && hasCamera) {
       ensureTorch()
       if (preferencesRestored) restoreRunningStateFromService()
@@ -463,14 +474,43 @@ class MainActivity : ComponentActivity() {
       PackageManager.PERMISSION_GRANTED
   }
 
+  private fun shouldOpenCameraPermissionSettings(): Boolean {
+    return hasFlashHardware &&
+      cameraPermissionRequestDenied &&
+      !hasCameraPermission() &&
+      !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
+  }
+
   private fun requestCameraPermission() {
-    if (hasFlashHardware && !hasCameraPermission()) {
+    if (hasFlashHardware && !hasCameraPermission() && !shouldOpenCameraPermissionSettings()) {
       permLauncher.launch(Manifest.permission.CAMERA)
+    }
+  }
+
+  private fun openCameraPermissionSettings() {
+    val intent = Intent(
+      Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+      Uri.fromParts("package", packageName, null)
+    )
+    try {
+      startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+      Toast.makeText(this, R.string.camera_permission_settings_unavailable, Toast.LENGTH_LONG).show()
+    } catch (_: SecurityException) {
+      Toast.makeText(this, R.string.camera_permission_settings_unavailable, Toast.LENGTH_LONG).show()
     }
   }
 
   private fun showAccessNotice(show: Boolean) {
     binding.layoutAccessNotice.visibility = if (show) View.VISIBLE else View.GONE
+    if (show) {
+      val buttonLabel = if (shouldOpenCameraPermissionSettings()) {
+        R.string.camera_permission_settings_button
+      } else {
+        R.string.camera_permission_button
+      }
+      binding.btnAccessNotice.setText(buttonLabel)
+    }
   }
 
   private fun showStrobeWarningDialog() {
