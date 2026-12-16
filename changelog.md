@@ -1,18 +1,20 @@
 # Changelog
 
 ## 1.1.10
-- prevents Screen Light controls from clipping in constrained display windows
-- enables main-screen scroll position restoration during activity recreation
+- prevents Screen Light controls from clipping on smaller screens and in constrained display windows by allowing the control tray to scroll
+- adjusts Screen Light system bar spacing and back button clearance so controls remain accessible
+- restores the main-screen scroll position when Android recreates the activity
 
 ## 1.1.9
-- prevents outdated brightness and strobe speed updates from reactivating the flashlight or leaving an idle foreground service running
+- prevents delayed brightness updates from restarting the flashlight after it has been turned off
+- prevents delayed Strobe Speed updates from reactivating lighting or leaving an idle foreground service running
 
 ## 1.1.8
-- adds a direct Android Settings recovery option when Camera permission can no longer be requested normally
+- adds a direct Android Settings recovery option when Camera permission has been permanently denied or can no longer be requested through the normal permission dialog
 
 ## 1.1.7
-- avoids unnecessary Camera permission requests on devices without flash hardware
-- refreshes flashlight availability after Camera permission is granted through Android Settings
+- skips unnecessary Camera permission requests on devices without flash hardware, keeping Screen Light available without camera access
+- refreshes flashlight availability when the user returns from Android Settings after granting Camera permission
 
 ## 1.1.6
 - improved device compatibility by explicitly marking camera and autofocus hardware as optional, preserving Screen Light functionality on devices without a usable camera flash
