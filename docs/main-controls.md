@@ -12,6 +12,8 @@ Expected behavior:
 - tiny screens, landscape, split-screen, large accessibility text, or OEM display scaling: the `ScrollView` remains available as a fallback
 - the old dynamic power button centering code should not be reintroduced
 
+The main `ScrollView` has a stable `scrollMainContent` ID so Android can save and restore its view state during activity recreation. Do not store scroll position as a persistent preference or reset the existing scroll position on resume. Verify restoration after rotation or folding in a scrollable window, including when preferences and service state are restored.
+
 The power button should be positioned by the layout, not by runtime spacer calculations in `MainActivity.kt`.
 
 The effective horizontal screen gutter for the main controls is `24dp`, matching the visual rhythm used by Recover Deleted Photos. This gutter is owned by `activity_main.xml`; do not recreate it with runtime Kotlin padding helpers.
