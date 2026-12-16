@@ -24,10 +24,13 @@ If the device reports flash hardware but Camera permission is missing or denied:
 
 - Torch, Strobe, SOS, brightness, speed, and Auto-off controls stay disabled or hidden.
 - A short inline message explains that Camera permission is required for flashlight control.
-- An `Allow Camera Permission` button lets the user request permission again.
+- An `Allow Camera Permission` button lets the user request permission again while normal requests are available.
+- After a denied request, if Android no longer indicates that a permission rationale should be shown, the button changes to `Permission Settings` as a recovery option. Tapping it opens Android's app details settings so the user can manage Camera permission.
 - Screen Light remains available because it does not need Camera permission.
 
-When the activity resumes after Camera permission is granted through Android Settings, it checks permission and initializes or refreshes the existing torch controller before updating the controls.
+The app checks `shouldShowRequestPermissionRationale()` only after a denied permission request when determining whether to offer Settings. A fresh launch without a permission result is not treated as permanent denial. Android Settings is never opened automatically.
+
+When the activity resumes after Camera permission is granted through Android Settings, it checks permission and initializes or refreshes the existing torch controller before updating the controls. If permission remains denied, flashlight controls remain unavailable.
 
 ## No-flash devices
 
@@ -78,6 +81,7 @@ Keep permission UX direct:
 
 - request on app launch only if the device reports flash hardware and permission is missing
 - show a short recovery message if permission is missing on a device that reports flash hardware
+- offer Android Settings through an explicit button tap when normal permission requests are no longer available
 - keep Screen Light available
 - avoid long privacy copy in the main UI
 
@@ -90,7 +94,10 @@ Before shipping permission changes, test:
 - fresh install on a device with flash hardware and no Camera permission yet
 - grant permission from the launch prompt
 - deny permission from the launch prompt
-- tap `Allow Camera Permission` after denial
+- tap `Allow Camera Permission` after a denial when another prompt is available
+- deny Camera permission until Android stops showing the permission prompt and verify that the `Permission Settings` button appears
+- tap `Permission Settings` and verify that the app details screen opens without any automatic navigation
+- return from Settings without granting permission and verify that Screen Light remains available and flashlight controls remain unavailable
 - grant Camera permission through Android Settings after denial and verify that flashlight availability and controls refresh on return
 - confirm Torch/Strobe/SOS controls stay unavailable without permission
 - confirm Screen Light opens without permission
