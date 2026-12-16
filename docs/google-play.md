@@ -51,6 +51,8 @@ Maintain accurate Data safety disclosures and a publicly accessible privacy poli
 
 The January 27, 2027 changes concerning contacts, precise location, call-log access for account verification, geofencing foreground services, and eligibility-based subscription discounts do not apply to the current feature set. Broad photo and video access, all-files access, account deletion, and sign-in restoration requirements are also inapplicable while the app does not use those permissions or account features. Reassess applicability if the product scope changes.
 
+**Android compatibility and dependencies:** Google Play may report deprecated system bar APIs originating from Material Components or other AndroidX dependencies. These warnings are compatibility considerations rather than evidence of crashes or policy violations. Review them alongside Android 15 and newer device testing, particularly dialogs, system bars, and edge-to-edge layouts. Update dependencies when a verified compatibility fix or other demonstrated benefit justifies the change, and test affected interfaces before release.
+
 ## Developer account requirements
 
 - Developer identity and package registration: the September 30, 2026 registration deadline has passed. Confirm in Play Console that `top.thinapps.brightflashlight` is registered to the correct verified developer account and resolve any remaining verification or signing-key ownership issues.
