@@ -16,26 +16,30 @@ Powerful torch with strobe light, SOS, full-screen color light, and auto-off.
 
 ## Full description
 
-Looking for the brightest flashlight app and powerful utility torch in one lightweight tool? Bright Flashlight activates your phone's built-in camera flash to instantly deliver a high-lumen LED light for any dark environment. Easily switch from the default torch mode with adjustable brightness to a reliable emergency light using our built-in SOS mode. You can also tap into the strobe light mode with adjustable speeds, or transform your display into a screen light with either calming or urgent color light swatches in a single tap.
+Bright Flashlight turns your phone's built-in camera flash into a convenient torch for everyday lighting. Switch between steady Torch, adjustable Strobe, and SOS modes, or use Screen Light to illuminate the display with a choice of color presets. The controls are designed to keep common lighting tasks quick and straightforward.
 
-Built for demanding situations, Bright Flashlight features advanced hardware-level integration and custom tool sets. Our adjustable brightness mode automatically detects your device's supported system brightness levels to let you choose the exact light output you need. For signaling and visibility, the integrated strobe light mode features 5 precise speed levels ranging from 1Hz to 5Hz. In critical moments, our emergency SOS mode flashes the universal Morse code distress pattern to attract rescue attention. Additionally, a built-in auto-off timer can be set anywhere from 5 minutes to 1 hour, allowing for safe, hands-free handling or mounting your device out of reach without draining your battery.
+Torch mode uses the device's camera flash and starts at its highest supported strength level where adjustable torch strength is available. On compatible devices, the Brightness slider lets you choose from the levels reported by the hardware. Strobe mode provides five speed presets from 1 Hz to 5 Hz, while SOS repeats the standard Morse code distress pattern for visual signaling. Flash output and timing can vary by device.
+
+Screen Light turns the display into a full-screen color light with preset shades for reading, bedside illumination, and other situations where a softer light is useful. The color tray can be expanded or collapsed, and Screen Light remains available even when the device has no camera flash or Camera permission is not granted.
+
+An optional Auto-off timer lets you limit Torch, Strobe, or SOS operation to 5, 15, 30, or 60 minutes. A countdown appears on the main screen while the timer is active. The app also remembers your selected lighting preferences locally, without requiring an account or Internet connection.
 
 Advanced Lighting Modes
 
-* High-Power Torch Mode: Defaults instantly to the maximum brightest flashlight level your hardware can safely deliver. On compatible devices, you can smoothly reduce the light output to your exact preference using an easy slider control.
-* Adjustable Strobe Light: Cycle through 5 precise frequency levels from 1Hz to 5Hz using an easy speed slider. Perfect for high-visibility signaling, outdoor safety, or parties.
-* Emergency Light & SOS: Activate the built-in SOS mode to flash the universal Morse code distress pattern. Use this emergency light signal to alert search and rescue teams if you are stranded in the outdoors, lost at sea, or in life-threatening situations.
-* Screen Light & Color Light: Transform your device display into a full-screen lantern with gentle color light swatches for reading and bedside glows, or choose bold, urgent colors for entertainment and alternative communication needs.
+* Torch Mode: Use the built-in camera flash for steady lighting, with adjustable strength on devices that support hardware torch levels.
+* Adjustable Strobe Light: Choose from five speed presets between 1 Hz and 5 Hz for visual signaling or lighting effects. A flashing-light sensitivity warning is provided in the app.
+* SOS Light: Repeat the standard Morse code SOS flash pattern as a visual distress signal. Visibility and effectiveness depend on the device and surroundings.
+* Screen Light & Color Presets: Use the display as a full-screen light with preset colors for softer illumination, reading, or visual effects.
 
 Key Features
 
-* Super bright LED flashlight capability that automatically maxes out your device hardware brightness level
-* Zero-fuss torch light utility controls utilizing your phone camera flash with no bloat or unnecessary clutter
-* Strobe light mode with an easy speed adjustment slider to cycle through 5 precise frequency levels between 1Hz and 5Hz
-* Emergency SOS mode that flashes the universal Morse code distress pattern using high-precision timing
-* Screen light with color light preset tray for soft display illumination, alternative communication, or visual entertainment
-* Signature auto-off timer options to preserve battery life during hands-free handling with settings from 5 minutes to 1 hour
-* Clean interface with no login or internet required that securely remembers your last saved configuration settings
+* Camera-flash torch with device-dependent brightness adjustment
+* Torch, Strobe, and SOS lighting modes in a straightforward interface
+* Five Strobe Speed presets from 1 Hz to 5 Hz
+* Repeating Morse code SOS light pattern
+* Full-screen Screen Light with selectable color presets and a collapsible tray
+* Optional Auto-off presets of 5, 15, 30, or 60 minutes for camera-flash modes
+* Locally saved preferences, with no account or Internet connection required
 
 ## Policy and compliance
 
