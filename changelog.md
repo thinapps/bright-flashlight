@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.7
+- avoids unnecessary Camera permission requests on devices without flash hardware
+- refreshes flashlight availability after Camera permission is granted through Android Settings
+
 ## 1.1.6
 - improved device compatibility by explicitly marking camera and autofocus hardware as optional, preserving Screen Light functionality on devices without a usable camera flash
 
