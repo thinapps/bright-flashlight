@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.8
+- adds a direct Android Settings recovery option when Camera permission can no longer be requested normally
+
 ## 1.1.7
 - avoids unnecessary Camera permission requests on devices without flash hardware
 - refreshes flashlight availability after Camera permission is granted through Android Settings
